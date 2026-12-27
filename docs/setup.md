@@ -6,6 +6,8 @@ Apply this only to Ali’s confirmed Supabase test project and Vercel Preview pr
 
 Run `npm.cmd run setup:local` from the project root before starting Next.js. It creates a private `.env.local` with a generated entry slug and password, or preserves an existing file. Open that file privately and use its entry slug on the local site. The local session expires after an hour and sign-out revokes it. Local data lives under `.portfolio-local/data/`, which is ignored by Git. Browser tests write to independent directories.
 
+To choose a memorable entry, use `admin` followed by one or more digits. Keep any leading zeros in the value. For a new `.env.local`, the setup script accepts an `OWNER_ENTRY` value already set in the shell environment. For an existing file, edit just the `OWNER_ENTRY` line privately and restart Next.js. Only the configured entry serves sign-in. Plain `/admin` and other digit combinations return 404. Sign-in still requires the owner's username and password.
+
 If Windows terminates the server during an atomic local save, stop all local instances, confirm none are running, and remove only a stranded `.portfolio-local/data/write.lock` before restarting. The last complete revision is in `state.json`. Keep local backups private.
 
 ## Supabase test project
@@ -26,7 +28,7 @@ If Windows terminates the server during an atomic local save, stop all local ins
 Link this workspace or its repository to the confirmed Vercel project. Set the following variables for **Preview** in the Vercel dashboard. Copy values there privately.
 
 - `PORTFOLIO_BACKEND` set to `supabase`.
-- `OWNER_ENTRY` set to a fresh, private slug. Create at least 16 characters using lowercase letters, digits and hyphens. `OWNER_USERNAME` is the owner’s chosen login name.
+- `OWNER_ENTRY` set to either `admin` followed by digits or a private slug of 16–80 lowercase letters, digits and hyphens beginning with a letter or digit. Keep the current long slug during rollout. To switch later, update this value privately in Vercel and redeploy. `OWNER_USERNAME` is the owner’s chosen login name.
 - `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from the test project.
 - `SUPABASE_SERVICE_ROLE_KEY` as its secret server key or legacy service role key.
 - `SUPABASE_OWNER_ID` and `SUPABASE_OWNER_EMAIL` from owner provisioning.
