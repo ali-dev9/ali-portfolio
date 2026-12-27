@@ -1,9 +1,16 @@
 import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
+import { isStudioEntry } from "../src/lib/studio-entry.mjs";
+
+const entry = process.env.OWNER_ENTRY ?? "studio-" + randomBytes(18).toString("hex");
+if (!isStudioEntry(entry)) {
+  console.error("OWNER_ENTRY must be admin followed by digits, or a slug of 16–80 lowercase letters, digits and hyphens.");
+  process.exit(1);
+}
 
 const env = [
   "PORTFOLIO_BACKEND=local",
-  "OWNER_ENTRY=studio-" + randomBytes(18).toString("hex"),
+  "OWNER_ENTRY=" + entry,
   "OWNER_USERNAME=owner",
   "LOCAL_OWNER_PASSWORD=" + randomBytes(24).toString("base64url"),
   "",

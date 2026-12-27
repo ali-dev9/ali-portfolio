@@ -1,3 +1,5 @@
+import { isStudioEntry } from "../src/lib/studio-entry.mjs";
+
 const required = [
   "OWNER_ENTRY",
   "OWNER_USERNAME",
@@ -13,7 +15,7 @@ if (process.env.PORTFOLIO_BACKEND !== "supabase" || missing.length) {
   console.error("Preview requires Supabase configuration. Missing setting names:", missing.join(", ") || "none");
   process.exit(1);
 }
-if (!/^[a-z0-9][a-z0-9-]{15,79}$/.test(process.env.OWNER_ENTRY)) {
-  console.error("OWNER_ENTRY must be a private slug of 16–80 lowercase letters, numbers and hyphens.");
+if (!isStudioEntry(process.env.OWNER_ENTRY)) {
+  console.error("OWNER_ENTRY must be admin followed by digits, or a slug of 16–80 lowercase letters, digits and hyphens.");
   process.exit(1);
 }

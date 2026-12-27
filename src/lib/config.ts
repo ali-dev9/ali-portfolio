@@ -1,4 +1,5 @@
 import "server-only";
+import { isStudioEntry } from "./studio-entry.mjs";
 
 export function backend() {
   if (process.env.PORTFOLIO_BACKEND === "supabase") return "supabase";
@@ -14,5 +15,5 @@ export function setting(name: string) {
 
 export function studioEntry() {
   const value = process.env.OWNER_ENTRY;
-  return value && /^[a-z0-9][a-z0-9-]{15,79}$/.test(value) ? value : null;
+  return value && isStudioEntry(value) ? value : null;
 }

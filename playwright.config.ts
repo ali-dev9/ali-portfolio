@@ -1,11 +1,13 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { defineConfig } from "@playwright/test";
 
 if (process.env.PORTFOLIO_PLAYWRIGHT !== "1") {
   process.env.PORTFOLIO_PLAYWRIGHT = "1";
   process.env.PORTFOLIO_BACKEND = "local";
   process.env.PORTFOLIO_TEST = randomUUID();
-  process.env.OWNER_ENTRY = "studio-" + randomUUID().replaceAll("-", "");
+  process.env.OWNER_ENTRY = process.env.PORTFOLIO_TEST_LONG_ENTRY === "1"
+    ? "studio-" + randomUUID().replaceAll("-", "")
+    : "admin00" + randomInt(1000, 10000);
   process.env.OWNER_USERNAME = "test-owner";
   process.env.LOCAL_OWNER_PASSWORD = randomUUID();
   process.env.CONTACT_FROM = "portfolio@example.test";

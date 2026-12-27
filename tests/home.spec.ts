@@ -1,14 +1,24 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isStudioEntry } from "../src/lib/studio-entry.mjs";
 
 const entry = "/" + process.env.OWNER_ENTRY;
 
 async function goToStudio(page: Page) {
   try {
-    await page.goto(entry);
+    return await page.goto(entry);
   } catch {
     throw new Error("Studio navigation failed.");
   }
 }
+
+test("Studio entry accepts digit strings and existing long slugs", () => {
+  for (const value of ["admin0", "admin0012", "studio-legacy-example"]) {
+    expect(isStudioEntry(value)).toBe(true);
+  }
+  for (const value of [undefined, "admin", "Admin0012", "admin-123", "admin0012\n", "/admin0012"]) {
+    expect(isStudioEntry(value)).toBe(false);
+  }
+});
 
 test("owner draft is isolated until it is published", async ({ browser, page }) => {
   const visitor = await browser.newPage({ viewport: { width: 390, height: 850 } });
@@ -16,8 +26,14 @@ test("owner draft is isolated until it is published", async ({ browser, page }) 
   await expect(visitor.getByRole("heading", { name: "Muhammad Ali" })).toBeVisible();
   await expect(visitor.getByRole("link", { name: "View CV" })).toHaveCount(0);
   expect((await visitor.request.get("/admin")).status()).toBe(404);
+  expect((await visitor.request.get("/admin314159")).status()).toBe(404);
+  if (entry.startsWith("/admin00")) {
+    expect((await visitor.request.get(entry.replace("/admin00", "/admin"))).status()).toBe(404);
+    const differentNumber = entry.slice(0, -1) + (entry.endsWith("0") ? "1" : "0");
+    expect((await visitor.request.get(differentNumber)).status()).toBe(404);
+  }
 
-  await goToStudio(page);
+  expect((await goToStudio(page))?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
   await expect(page.getByLabel("Display name")).toHaveCount(0);
   await page.getByLabel("Username").fill(process.env.OWNER_USERNAME!);
