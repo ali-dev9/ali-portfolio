@@ -1,7 +1,8 @@
 # Local environment and credentials
 .env
 .env.*
-!.env.example
+/.env.example
+
 
 # Local portfolio data and Studio credentials
 .portfolio-local/
@@ -37,3 +38,4 @@ Desktop.ini
 # Private development notes
 /docs/
 /AGENTS.md
+
