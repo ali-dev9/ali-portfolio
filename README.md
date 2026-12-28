@@ -1,4 +1,4 @@
-# Muhammad Ali’s portfolio
+﻿# Muhammad Aliâ€™s portfolio
 
 Public portfolio and private owner Studio, built with Next.js and TypeScript.
 
@@ -24,4 +24,5 @@ npm.cmd run test:e2e
 
 Browser tests use installed Chrome, isolated data, temporary credentials and a loopback email provider. The database test runs PostgreSQL locally with Supabase-compatible Auth and Storage tables to exercise the migration policies.
 
-For Preview configuration, private owner provisioning and live acceptance checks, see [docs/setup.md](docs/setup.md).
+For Preview configuration, private owner provisioning and live acceptance checks, see the local setup guide in docs/setup.md.
+
